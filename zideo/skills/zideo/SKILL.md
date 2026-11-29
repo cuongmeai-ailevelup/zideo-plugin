@@ -668,8 +668,13 @@ nói đang nói. Mỗi phút nhạc tốn chi phí → CHỈ tạo khi người 
 
 Người dùng chưa nói rõ gì → đọc lời thoại rồi gợi ý một thể loại, hoặc `goi_y_theo_loi: true` (miễn phí) để máy chủ đề xuất.
 Trả «đang chạy» thì gọi lại với `viec_id` sau ~20 giây. Nhạc to / nhỏ quá → `edit_clip` clip nhạc (`base`, `duck`).
-Lỗi «chưa mở tính năng» = tài khoản chưa được admin giao «Tạo nhạc nền AI»; «het-ngan-sach» = hết trần ngày — báo người
-dùng, đừng gọi lại.
+Lỗi «chưa mở tính năng» = tài khoản chưa được admin giao «Tạo nhạc nền AI»; «het-ngan-sach» = hết quỹ phút nhạc — báo người
+dùng, đừng gọi lại; gợi ý dùng lại / ghép bản có sẵn bên dưới. Một bản dài tới 30 phút; video dài hơn thì nhạc tự lặp.
+
+**Dùng lại, ghép, lưu chung — `music_library`, MIỄN PHÍ (không trừ quỹ):** `viec: "liet_ke"` trả nhạc của người dùng + kho
+chung kèm `file`. «Dùng lại bài X» → `viec: "dung", file`. «Ghép các bài đã tạo thành một» → `viec: "ghep", files: [...]` (2–12
+bản theo thứ tự nghe, tối đa 30 phút, gắn luôn vào dự án). «Lưu bài này vào kho chung» → `viec: "luu_chung", file` — chỉ khi
+người dùng yêu cầu, vì cả nhóm sẽ thấy. Trước khi tạo mới cho video dài, hỏi xem họ muốn dùng lại bản cũ không.
 
 ## Ảnh đời thường (ảnh chụp do AI tạo)
 
