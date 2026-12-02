@@ -537,6 +537,13 @@ Hợp đồng beat có khối KHE CHUYỂN ĐỘNG khi tài khoản được gia
 - Lưu bộ ưng ý → `save_to_library(loai: "chuyen-dong", project, ten, clip_id?)`, chỉ khi người dùng bảo.
 - Dự án MỚI dựng theo đoạn: khe đoạn tự bật (kiểu «Như hiện tại») ngay lần ghi thế giới đầu tiên — không cần gọi
   `set_project_motion(giu: true)`; phản hồi write_doan_world ghi «khe_chuyển_động» khi đã tự bật.
+- **Bộ hiệu ứng pop (khung ngang 16:9).** Hợp đồng beat của video NGANG có khối BỘ HIỆU ỨNG POP: bảng chọn hiệu ứng
+  xuất hiện cho từng loại element (thẻ tổng, icon, ảnh trong thẻ, thẻ cần nhớ…), kèm số frame bật sớm hơn lời người nói
+  và chỗ CẤM dùng của từng hiệu ứng. Đọc bảng đó rồi làm đúng — đừng tự chọn theo cảm tính.
+  - Hiệu ứng xuất hiện của CẢ graphic không viết trong mã: gửi mã xong gọi `set_motion(project, clip_id, pop: "<id>")`.
+  - Trong mã chỉ có hai thứ của bộ này: `soLe(i, tu)` cho các phần BÊN TRONG một thẻ, và `<VienSang />` cho đúng MỘT
+    thẻ cần người xem ghi nhớ trong mỗi cảnh.
+  - Cả video theo nhịp của bộ → `set_project_motion(id: "app-pop-san-pham", ap_tat_ca: true)`.
 - Lỗi «thieu-quyen» = tài khoản chưa được giao «Chuyển động tuỳ chỉnh» — báo người dùng.
 
 ## Cảnh màn hình quay tự động (đang thử)
