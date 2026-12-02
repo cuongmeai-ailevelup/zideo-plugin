@@ -57,3 +57,19 @@ claude mcp list        # thấy: plugin:zideo:zideo … ✔ Connected
 Trong phiên mới, gõ: **"dùng skill zideo dựng video &lt;tên project&gt;"**.
 
 Hướng dẫn đầy đủ: [zideo/README.md](zideo/README.md).
+
+## Dùng với Antigravity (đang mở thử)
+
+Repo này cũng là plugin cho **Antigravity**: gốc repo có `.antigravity-plugin/plugin.json`, `mcp_config.json` và `skills/zideo/` (sinh tự động từ cùng skill với bản Claude Code). Kết nối Antigravity hiện chỉ mở cho tài khoản được quản trị viên Zideo bật.
+
+1. Lấy **Zideo API Token** ở trang Tài khoản của Zideo (dùng chung với plugin Claude Code).
+2. Trong Antigravity: **Customizations › Plugins**, cài từ địa chỉ `https://github.com/vucaocuong69-alt/zideo-plugin`. Dùng dòng lệnh thì:
+
+   ```bash
+   agy plugin install https://github.com/vucaocuong69-alt/zideo-plugin
+   ```
+
+3. Bật plugin Zideo, dán token khi được hỏi.
+4. Thoát hẳn Antigravity rồi mở lại. Trong cuộc trò chuyện mới, gõ **"dùng skill zideo dựng video &lt;tên project&gt;"**.
+
+Có bản mới thì gỡ plugin rồi cài lại theo bước 2–3.

@@ -1,0 +1,21 @@
+{
+  "mcpServers": {
+    "zideo": {
+      "serverUrl": "https://mcp-zideo.cuongmeai.com/mcp",
+      "headers": {
+        "Authorization": "Bearer ${ZIDEO_API_TOKEN}",
+        "X-Zideo-Plugin": "0.3.62",
+        "X-Zideo-Client": "antigravity"
+      },
+      "timeoutSeconds": 600,
+      "variables": [
+        {
+          "name": "ZIDEO_API_TOKEN",
+          "title": "Zideo API Token",
+          "description": "Mã token lấy ở trang Tài khoản của Zideo.",
+          "link": "https://zideo.caocuongvu.com/#/taikhoan"
+        }
+      ]
+    }
+  }
+}
