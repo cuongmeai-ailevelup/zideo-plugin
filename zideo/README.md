@@ -46,7 +46,7 @@ Vẫn không có: `Test-Path "$env:USERPROFILE\.local\bin\claude.exe"` ra `False
 > Windows: plugin được tải bằng Git. Gõ `git --version` trước; báo không có lệnh thì cài [Git for Windows](https://git-scm.com/downloads/win) (chọn «Add to PATH») rồi mở cửa sổ mới.
 
 ```bash
-claude plugin marketplace add vucaocuong69-alt/zideo-plugin
+claude plugin marketplace add cuongmeai-ailevelup/zideo-plugin
 claude plugin install zideo@zideo --config api_token=<token>
 ```
 

@@ -38,7 +38,7 @@ Vẫn không có: `Test-Path "$env:USERPROFILE\.local\bin\claude.exe"` ra `False
 > Windows: plugin được tải bằng Git. Gõ `git --version` trước; báo không có lệnh thì cài [Git for Windows](https://git-scm.com/downloads/win) (chọn «Add to PATH») rồi mở cửa sổ mới.
 
 ```bash
-claude plugin marketplace add vucaocuong69-alt/zideo-plugin
+claude plugin marketplace add cuongmeai-ailevelup/zideo-plugin
 claude plugin install zideo@zideo --config api_token=<token>
 ```
 
@@ -63,10 +63,10 @@ Hướng dẫn đầy đủ: [zideo/README.md](zideo/README.md).
 Repo này cũng là plugin cho **Antigravity**: gốc repo có `.antigravity-plugin/plugin.json`, `mcp_config.json` và `skills/zideo/` (sinh tự động từ cùng skill với bản Claude Code). Kết nối Antigravity hiện chỉ mở cho tài khoản được quản trị viên Zideo bật.
 
 1. Lấy **Zideo API Token** ở trang Tài khoản của Zideo (dùng chung với plugin Claude Code).
-2. Trong Antigravity: **Customizations › Plugins**, cài từ địa chỉ `https://github.com/vucaocuong69-alt/zideo-plugin`. Dùng dòng lệnh thì:
+2. Trong Antigravity: **Customizations › Plugins**, cài từ địa chỉ `https://github.com/cuongmeai-ailevelup/zideo-plugin`. Dùng dòng lệnh thì:
 
    ```bash
-   agy plugin install https://github.com/vucaocuong69-alt/zideo-plugin
+   agy plugin install https://github.com/cuongmeai-ailevelup/zideo-plugin
    ```
 
 3. Bật plugin Zideo, dán token khi được hỏi.
