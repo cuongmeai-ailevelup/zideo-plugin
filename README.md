@@ -62,14 +62,16 @@ Hướng dẫn đầy đủ: [zideo/README.md](zideo/README.md).
 
 Repo này cũng là plugin cho **Antigravity**: gốc repo có `.antigravity-plugin/plugin.json`, `mcp_config.json` và `skills/zideo/` (sinh tự động từ cùng skill với bản Claude Code). Kết nối Antigravity hiện chỉ mở cho tài khoản được quản trị viên Zideo bật.
 
-1. Lấy **Zideo API Token** ở trang Tài khoản của Zideo (dùng chung với plugin Claude Code).
-2. Trong Antigravity: **Customizations › Plugins**, cài từ địa chỉ `https://github.com/cuongmeai-ailevelup/zideo-plugin`. Dùng dòng lệnh thì:
+Antigravity chưa có nút cài plugin từ GitHub, nên plugin được chép thẳng vào thư mục plugin của app. Cách nhanh nhất là nhờ chính agent trong Antigravity làm (máy cần có Git):
 
-   ```bash
-   agy plugin install https://github.com/cuongmeai-ailevelup/zideo-plugin
+1. Lấy **Zideo API Token** ở trang Tài khoản của Zideo (dùng chung với plugin Claude Code).
+2. Mở Antigravity, cuộc trò chuyện mới, dán:
+
+   ```text
+   Cài plugin Zideo: git clone https://github.com/cuongmeai-ailevelup/zideo-plugin vào thư mục plugin toàn máy của Antigravity (cùng chỗ các plugin đã cài sẵn), rồi kiểm tra Customizations › Installed có Zideo
    ```
 
-3. Bật plugin Zideo, dán token khi được hỏi.
+3. Vào **Customizations › Installed › Zideo**, bật công tắc, dán token khi được hỏi.
 4. Thoát hẳn Antigravity rồi mở lại. Trong cuộc trò chuyện mới, gõ **"dùng skill zideo dựng video &lt;tên project&gt;"**.
 
-Có bản mới thì gỡ plugin rồi cài lại theo bước 2–3.
+**Cập nhật:** nhờ agent «cập nhật plugin Zideo bằng git pull», rồi thoát hẳn Antigravity và mở lại.
