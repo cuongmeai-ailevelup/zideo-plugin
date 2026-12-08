@@ -258,6 +258,33 @@ của một video talking-head. Mục tiêu: đồ hoạ đúng phong cách kên
       **Khung dọc có thể đổi kiểu người nói** (người dùng chọn ở modal / Công cụ): chia đôi đường chia riêng, chia
       NGƯỢC (người nói dải trên, graphic dải dưới) hoặc THẺ PiP nhỏ ở góc (graphic trọn bề ngang dưới / trên thẻ).
       Vẫn là zone `split` — đọc «vùng_cạnh_nhau» trong get_timeline và vẽ đúng trong hộp HOP của từng clip.
+
+      **ĐÍCH PiP 70% — khung DỌC 9:16** (chủ chốt 8/12/2026). Trong THỜI LƯỢNG người nói CÓ MẶT, 70% phải là PiP;
+      xê dịch 60–80%, không cần quá gắt, cốt khớp ngữ cảnh. Mục tiêu của chủ: dồn không gian cho nội dung, đừng để
+      người nói chiếm nửa khung. Cách làm:
+
+      * Đọc **«bố_cục_người_nói»** của `get_timeline` — nó nói đang bao nhiêu % PiP, cảnh nào còn đổi được, cảnh nào
+        người dùng đã chốt tay. Mỗi dòng beat cũng có trường **«người_nói»**: `PiP` · `chia nửa` · `chia ngược` ·
+        `trọn khung` · `vắng`.
+      * Chọn PiP cho những beat **THÔNG TIN QUAN TRỌNG CẦN KHÔNG GIAN** — không phân biệt intro / body / outro.
+        Đổi bằng `set_host_layout(canh: ["h5", "h7"], bo_cuc: "pip")`.
+      * **Thẻ PiP đặt được TỪNG CẢNH** (8/12/2026): thêm `goc` (`tl` trái trên · `tr` phải trên, mặc định · `bl` trái
+        dưới · `br` phải dưới) và `hinh` (`vuong` · `doc` 2:3 · `tron`) —
+        `set_host_layout(canh:["h7"], bo_cuc:"pip", goc:"bl", hinh:"tron")`. Không gửi thì theo khung chung của dự án;
+        cỡ thẻ, lề và độ cận mặt luôn theo dự án (đổi cho cả video bằng `set_host_frame`).
+        **Đổi góc là ĐỔI CHỖ GRAPHIC:** thẻ góc TRÊN thì graphic trọn bề ngang BÊN DƯỚI, thẻ góc DƯỚI thì graphic BÊN
+        TRÊN. Hộp HOP của `get_prompt_contract` tự đổi theo, nhưng cảnh ĐÃ CÓ graphic thì phải viết lại cho hộp mới rồi
+        `capture_frame`. Dùng góc để TRÁNH VẬT trong hình: nội dung dồn bên phải thì thả thẻ sang trái.
+        Dòng beat của `get_timeline` nói rõ «PiP tròn góc trái dưới», cứ đọc ở đó.
+      * `bo_cuc: "nguoc"` — chia ngược cho riêng một cảnh (người nói dải TRÊN, graphic dải DƯỚI). Dùng TIẾT KIỆM: đổi
+        xuôi ↔ ngược giữa chừng làm người xem mất phương hướng, cùng lý do với việc `glide` giữ một bên suốt video.
+      * Mẫu số là beat **CÓ MẶT** (mọi bố cục trừ `vắng`), nên beat `toan_khung` cũng làm tụt tỉ lệ.
+      * Cảnh PiP cho graphic **TRỌN BỀ NGANG bên dưới thẻ** — rộng hơn dải trên của cảnh chia nửa nhiều. Hộp HOP của
+        `get_prompt_contract` đã tính sẵn theo kiểu khung của CHÍNH beat đó, cứ vẽ theo nó. Đổi bố cục một cảnh đã có
+        graphic thì phải **viết lại graphic cảnh đó** cho hộp mới rồi `capture_frame` xem lại.
+      * **NGƯỜI DÙNG CHỐT TAY thì đừng đổi.** Họ chọn ở panel clip hoặc ở trang Storyboard; `set_host_layout` sẽ TỪ
+        CHỐI những cảnh đó, và chúng ra khỏi mẫu số của đích — chốt tay của họ kéo tỉ lệ chung xuống là bình thường,
+        không phải thứ bạn phải bù lại. Chỉ khi CHÍNH người dùng bảo đổi thì gọi kèm `chot: true`.
       **Không nhét bậc 2/3 vào `over`** — sẽ đè mặt người. Ở khung NGANG dải `over` chỉ cao 400px:
       hình nhiều tầng (map-tree, wf-tree/gantt/swimlane/kanban…, chart-radar) → `glide`, hình giao
       diện (mockup-app, chat, terminal) → `stage`; server chặn nếu ép `over`. Cửa ải cũng trả về
