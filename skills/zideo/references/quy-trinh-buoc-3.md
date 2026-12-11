@@ -100,6 +100,15 @@
         TRÊN. Hộp HOP của `get_prompt_contract` tự đổi theo, nhưng cảnh ĐÃ CÓ graphic thì phải viết lại cho hộp mới rồi
         `capture_frame`. Dùng góc để TRÁNH VẬT trong hình: nội dung dồn bên phải thì thả thẻ sang trái.
         Dòng beat của `get_timeline` nói rõ «PiP tròn góc trái dưới», cứ đọc ở đó.
+      * **BỐ CỤC TỰ DO — chỉ tài khoản được mở** (10/12/2026; «bố_cục_người_nói» của `get_timeline` nói rõ khi đang MỞ,
+        không thấy dòng đó thì tài khoản không có — đừng thử, server trả `khong-co-quyen-bo-cuc-tu-do`):
+        - `set_host_layout(canh:["h7"], bo_cuc:"pip", tran:true)` — graphic trải **TRỌN khung 1080×1920**, thẻ người nói
+          đè lên góc. Dùng cho cảnh cần cả khung: video / ảnh minh hoạ trọn khung, sơ đồ lớn, nền thế giới. Người dùng bảo
+          hoặc bạn tự chọn đều được. HOP lúc đó là cả khung và hợp đồng trả `vungTranh` (thẻ + lề 32): tô nền / ảnh / video
+          dưới thẻ thoải mái, nhưng **chữ, số, nhãn, vật cần đọc không nằm trong vùng tránh**. Graphic ĐÃ DỰNG ở cảnh đó
+          giữ hộp cũ — viết lại để trải trọn khung, rồi `capture_frame` kiểm thẻ không che chữ.
+        - Footage to (`add_media_clip` / `edit_clip`) kèm `duoi_nguoi_noi: true` — thẻ người nói nằm TRÊN footage thay vì
+          footage che thẻ.
       * `bo_cuc: "nguoc"` — chia ngược cho riêng một cảnh (người nói dải TRÊN, graphic dải DƯỚI). Dùng TIẾT KIỆM: đổi
         xuôi ↔ ngược giữa chừng làm người xem mất phương hướng, cùng lý do với việc `glide` giữ một bên suốt video.
       * Mẫu số là beat **CÓ MẶT** (mọi bố cục trừ `vắng`), nên beat `toan_khung` cũng làm tụt tỉ lệ.
