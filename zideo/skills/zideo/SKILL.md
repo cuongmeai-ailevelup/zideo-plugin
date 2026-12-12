@@ -640,6 +640,8 @@ Dự án là video bài giảng của khoá học → gắn với bài học đ�
   cảnh quay màn hình (đoạn, các bước, link clip), gợi ý đồ hoạ, gói nghiệm thu, `canh_bao` và `luat_dung`. Theo đúng `luat_dung`.
 - Chưa gắn mà người dùng nói đây là bài giảng / video khoá học → `gan_bai_hoc(project)` xem danh sách, HỎI người dùng bài nào,
   rồi `gan_bai_hoc(project, bai_id)`. Không tự đoán bài.
+- Cảnh quay có `clip` (máy quay tự động đã quay app thật, không tiếng) → `nhap_clip_canh(project, ["F02"])`, đặt clip đè đúng đoạn lời
+  tả thao tác, cắt theo `moc` từng bước, bỏ đoạn chờ dài. Dùng clip TRƯỚC ảnh nghiệm thu.
 - Đoạn tả thao tác trên app: `anh_nghiem_thu(project, doan: "p322")` → NHÌN ảnh xem trước → `nhap_anh_nghiem_thu(project, hinh)`
   → đặt ảnh gốc, khoanh / phóng đúng toạ độ `khoanh` (pixel ảnh gốc; nhân tỉ lệ khi co ảnh), số khoanh hiện theo thứ tự lời nhắc.
   Cần nhấn mạnh / đổi chữ / ghép màn → `clone_screenshot(asset)` rồi `<GiaoDienClone>`. Không tự vẽ giao diện bằng mắt.
