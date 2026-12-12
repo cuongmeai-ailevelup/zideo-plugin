@@ -47,6 +47,7 @@ server `zideo` — tên tool trong skill (vd `get_timeline`) chính là tên too
 | Cảnh màn hình quay tự động (đang thử) | `references/canh-man-hinh-quay-tu-dong.md` |
 | SFX của tôi (bộ tiếng động riêng) | `references/sfx-cua-toi.md` |
 | Clone giao diện từ ảnh chụp màn hình | `references/clone-giao-dien-tu-anh-chup-man-hinh.md` |
+| Video khoá học (bài học gắn với dự án) | `references/video-khoa-hoc.md` |
 | Giọng đọc AI (đọc lại / sửa chữ / sinh lại) | `references/giong-doc-ai.md` |
 | Tiếng người nói (tắt / âm lượng từng đoạn, tách âm thanh) | `references/tieng-nguoi-noi.md` |
 | Đặt tiếng đúng nhịp (đỉnh tiếng = lúc hình đáp) | `references/dat-tieng-dung-nhip.md` |
