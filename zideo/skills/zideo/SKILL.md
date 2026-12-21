@@ -177,6 +177,13 @@ của một video talking-head. Mục tiêu: đồ hoạ đúng phong cách kên
    phụ đề thiết kế (nếu bật) tự chạy ngoài sân khấu, không cần chừa chỗ trong thế giới.
    Câu mở đoạn (beat id đuôi `m`) là người nói trọn khung — không đặt graphic. Bảng đạo diễn (2b) vẫn
    lập theo beat = theo cảnh. Duyệt (4c) chấm thêm tiêu chí `lien_mach` cho các ô có `doan`.
+   **RANH ĐOẠN** (21/12/2026): cảnh cuối đoạn chỉ MỜ 14 khung khi sau ranh là người nói trọn khung, thẻ chuyển phần,
+   hoặc hết đoạn liền mạch. Đoạn sau mở bằng graphic → CẮT THẲNG, không tối: dựng khung 0 cảnh đầu đoạn sau GIỐNG HỆT
+   khung cuối đoạn trước (hợp đồng cảnh đầu đoạn có `nối_từ_đoạn_trước`: mốc để `capture_frame`, điểm nhìn + trạng thái
+   cuối). KHÔNG cần gộp đoạn để hết chớp tối. `get_timeline` ghi `ranh_cuối` mỗi đoạn; dự án dựng trước ngày này còn
+   ranh tối (`ranh_đoạn_còn_tối` / `mã_cũ`) → `set_doan(hanh_dong: "mo_cuoi", id, che_do: "tu")` MỘT lần (sinh lại mọi
+   cảnh đoạn). `che_do: "bat" / "tat"` ép riêng ranh cuối đoạn `id`. Gộp / tách đoạn trả `beat_truoc_sau` — lưới beat đổi
+   thì ghi lại các cảnh ở beat mất / mới.
 
 3. **Với TỪNG beat, làm đủ vòng:**
 
@@ -283,8 +290,11 @@ của một video talking-head. Mục tiêu: đồ hoạ đúng phong cách kên
           hoặc bạn tự chọn đều được. HOP lúc đó là cả khung và hợp đồng trả `vungTranh` (thẻ + lề 32): tô nền / ảnh / video
           dưới thẻ thoải mái, nhưng **chữ, số, nhãn, vật cần đọc không nằm trong vùng tránh**. Graphic ĐÃ DỰNG ở cảnh đó
           giữ hộp cũ — viết lại để trải trọn khung, rồi `capture_frame` kiểm thẻ không che chữ.
-        - Footage to (`add_media_clip` / `edit_clip`) kèm `duoi_nguoi_noi: true` — thẻ người nói nằm TRÊN footage thay vì
-          footage che thẻ.
+      * **FOOTAGE DƯỚI NGƯỜI NÓI — MỌI tài khoản** (mở 21/12/2026): footage / ảnh to trọn khung phủ chỗ thẻ người nói mà
+        người nói còn có mặt → `add_media_clip` / `edit_clip` kèm `duoi_nguoi_noi: true`: thẻ nằm TRÊN footage thay vì
+        footage che thẻ. **TUYỆT ĐỐI không vẽ / ghép thẻ người nói VÀO ảnh, video hay graphic** để «giữ» người nói — thẻ là
+        lớp của app: nút tắt người nói, đổi góc, đổi cỡ chỉ ăn trên lớp đó (đã có khách bị dính thẻ vào 27 video, bấm tắt
+        không ăn, phải xuất lại hết).
       * `bo_cuc: "nguoc"` — chia ngược cho riêng một cảnh (người nói dải TRÊN, graphic dải DƯỚI). Dùng TIẾT KIỆM: đổi
         xuôi ↔ ngược giữa chừng làm người xem mất phương hướng, cùng lý do với việc `glide` giữ một bên suốt video.
       * Mẫu số là beat **CÓ MẶT** (mọi bố cục trừ `vắng`), nên beat `toan_khung` cũng làm tụt tỉ lệ.

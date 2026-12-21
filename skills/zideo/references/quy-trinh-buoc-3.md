@@ -107,8 +107,11 @@
           hoặc bạn tự chọn đều được. HOP lúc đó là cả khung và hợp đồng trả `vungTranh` (thẻ + lề 32): tô nền / ảnh / video
           dưới thẻ thoải mái, nhưng **chữ, số, nhãn, vật cần đọc không nằm trong vùng tránh**. Graphic ĐÃ DỰNG ở cảnh đó
           giữ hộp cũ — viết lại để trải trọn khung, rồi `capture_frame` kiểm thẻ không che chữ.
-        - Footage to (`add_media_clip` / `edit_clip`) kèm `duoi_nguoi_noi: true` — thẻ người nói nằm TRÊN footage thay vì
-          footage che thẻ.
+      * **FOOTAGE DƯỚI NGƯỜI NÓI — MỌI tài khoản** (mở 21/12/2026): footage / ảnh to trọn khung phủ chỗ thẻ người nói mà
+        người nói còn có mặt → `add_media_clip` / `edit_clip` kèm `duoi_nguoi_noi: true`: thẻ nằm TRÊN footage thay vì
+        footage che thẻ. **TUYỆT ĐỐI không vẽ / ghép thẻ người nói VÀO ảnh, video hay graphic** để «giữ» người nói — thẻ là
+        lớp của app: nút tắt người nói, đổi góc, đổi cỡ chỉ ăn trên lớp đó (đã có khách bị dính thẻ vào 27 video, bấm tắt
+        không ăn, phải xuất lại hết).
       * `bo_cuc: "nguoc"` — chia ngược cho riêng một cảnh (người nói dải TRÊN, graphic dải DƯỚI). Dùng TIẾT KIỆM: đổi
         xuôi ↔ ngược giữa chừng làm người xem mất phương hướng, cùng lý do với việc `glide` giữ một bên suốt video.
       * Mẫu số là beat **CÓ MẶT** (mọi bố cục trừ `vắng`), nên beat `toan_khung` cũng làm tụt tỉ lệ.

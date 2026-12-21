@@ -155,3 +155,10 @@
    phụ đề thiết kế (nếu bật) tự chạy ngoài sân khấu, không cần chừa chỗ trong thế giới.
    Câu mở đoạn (beat id đuôi `m`) là người nói trọn khung — không đặt graphic. Bảng đạo diễn (2b) vẫn
    lập theo beat = theo cảnh. Duyệt (4c) chấm thêm tiêu chí `lien_mach` cho các ô có `doan`.
+   **RANH ĐOẠN** (21/12/2026): cảnh cuối đoạn chỉ MỜ 14 khung khi sau ranh là người nói trọn khung, thẻ chuyển phần,
+   hoặc hết đoạn liền mạch. Đoạn sau mở bằng graphic → CẮT THẲNG, không tối: dựng khung 0 cảnh đầu đoạn sau GIỐNG HỆT
+   khung cuối đoạn trước (hợp đồng cảnh đầu đoạn có `nối_từ_đoạn_trước`: mốc để `capture_frame`, điểm nhìn + trạng thái
+   cuối). KHÔNG cần gộp đoạn để hết chớp tối. `get_timeline` ghi `ranh_cuối` mỗi đoạn; dự án dựng trước ngày này còn
+   ranh tối (`ranh_đoạn_còn_tối` / `mã_cũ`) → `set_doan(hanh_dong: "mo_cuoi", id, che_do: "tu")` MỘT lần (sinh lại mọi
+   cảnh đoạn). `che_do: "bat" / "tat"` ép riêng ranh cuối đoạn `id`. Gộp / tách đoạn trả `beat_truoc_sau` — lưới beat đổi
+   thì ghi lại các cảnh ở beat mất / mới.
