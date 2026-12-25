@@ -681,6 +681,9 @@ Chỉ cho dự án có giọng đọc do app sinh: video avatar chia phần, và
   CHỈ `chot` khi họ nói rõ muốn cắt. Chốt dời mọi thứ phía sau lên (~1 phút, chạy nền); avatar đã sinh cắt luôn hình,
   không tốn credit. Sau chốt xem `graphic_cần_xem_lại` → capture_frame, viết lại graphic lệch nhịp. `hoan_tac` = về
   trước lần chốt. Còn câu sửa giọng chưa apply thì `apply_voice_edits` trước.
+- VIDEO QUAY THẬT cũng cắt được bằng `cut_speaker_audio` khi `get_timeline` có khối `cắt_tiếng` (tài khoản được mở): cùng
+  các bước, chốt cắt CẢ HÌNH LẪN TIẾNG của video gốc (1–3 phút, chạy nền) — dùng được cả khi đã dựng graphic, nên ĐỪNG bảo
+  người dùng cắt trên tệp xuất. Không có khối `cắt_tiếng` thì tài khoản chưa được mở: báo người dùng liên hệ quản trị viên.
 
 ## Tiếng người nói (tắt / âm lượng từng đoạn, tách âm thanh)
 
