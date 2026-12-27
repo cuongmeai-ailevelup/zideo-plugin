@@ -1,0 +1,20 @@
+{
+  "name": "zideo",
+  "interface": {
+    "displayName": "Zideo"
+  },
+  "plugins": [
+    {
+      "name": "zideo",
+      "source": {
+        "source": "local",
+        "path": "./codex"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}

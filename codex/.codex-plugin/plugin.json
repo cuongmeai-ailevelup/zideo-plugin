@@ -1,0 +1,30 @@
+{
+  "name": "zideo",
+  "version": "0.3.74",
+  "description": "Dựng motion graphic tự động cho video talking-head bằng engine Zideo — đúng phong cách kênh, không đè mặt người nói.",
+  "author": {
+    "name": "Cường Mê AI",
+    "url": "https://cuongmeai.com"
+  },
+  "homepage": "https://zideo.caocuongvu.com",
+  "repository": "https://github.com/cuongmeai-ailevelup/zideo-plugin",
+  "keywords": [
+    "video",
+    "motion-graphic",
+    "talking-head",
+    "blender",
+    "zideo"
+  ],
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json",
+  "interface": {
+    "displayName": "Zideo",
+    "shortDescription": "Dựng motion graphic và cảnh 3D cho video người nói",
+    "developerName": "Cường Mê AI",
+    "category": "Productivity",
+    "defaultPrompt": [
+      "Dùng skill zideo dựng video <tên dự án>",
+      "Liệt kê các dự án Zideo của tôi"
+    ]
+  }
+}

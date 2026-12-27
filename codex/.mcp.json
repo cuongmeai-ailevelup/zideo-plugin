@@ -1,0 +1,30 @@
+{
+  "mcpServers": {
+    "zideo": {
+      "url": "https://mcp-zideo.cuongmeai.com/mcp",
+      "http_headers": {
+        "X-Zideo-Plugin": "0.3.74",
+        "X-Zideo-Client": "codex"
+      },
+      "http_headers_helper": "cat \"$HOME/.zideo/ket-noi.json\"",
+      "tool_timeout_sec": 600,
+      "tools": {
+        "get_prompt_contract": {
+          "output_token_limit": 60000
+        },
+        "get_catalog": {
+          "output_token_limit": 60000
+        },
+        "get_timeline": {
+          "output_token_limit": 60000
+        },
+        "get_transcript": {
+          "output_token_limit": 60000
+        },
+        "get_motion_moments": {
+          "output_token_limit": 60000
+        }
+      }
+    }
+  }
+}
