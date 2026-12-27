@@ -55,6 +55,7 @@ server `zideo` — tên tool trong skill (vd `get_timeline`) chính là tên too
 | Nhạc nền AI (không lời) | `references/nhac-nen-ai.md` |
 | Ảnh đời thường (ảnh chụp do AI tạo) | `references/anh-doi-thuong.md` |
 | AI xem video và đặt tiếng động | `references/ai-xem-video-va-dat-tieng-dong.md` |
+| Cảnh 3D dựng bằng Blender (đang thử) | `references/canh-3d-dung-bang-blender.md` |
 | Người dùng chê / khen tiếng động | `references/nguoi-dung-che-khen-tieng-dong.md` |
 | Style của tôi (thư viện người dùng) | `references/style-cua-toi.md` |
 | Lưu phong cách video | `references/luu-phong-cach-video.md` |
