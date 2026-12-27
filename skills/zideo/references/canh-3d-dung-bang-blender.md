@@ -11,8 +11,14 @@ chưa được bật: nói thẳng với người dùng, đừng tìm đường 
    đặt vào cảnh: gắn sau bằng `label_3d_object`. Đặt Marker ở lúc có va chạm / bật / mở, Empty `bam_<tên>` ở chỗ cần gắn nhãn
    (nhô ra khỏi mặt vật một chút, làm con của vật). Dựng lại thì giữ nguyên tên điểm.
 3. Lưu tệp .blend, dựng NHÁP. Cảnh tự vào timeline — `capture_frame` xem, sửa tới khi ổn.
-4. Người dùng ưng thì dựng BẢN CUỐI (chạy nền, xem tiến độ bằng `list_3d_scenes`). Bản cuối tự thay bản nháp.
+4. Dựng nháp xong, máy đó chờ tới 24 giờ. Nói với người dùng: ưng thì bấm vào cảnh › «Dựng bản cuối» trong editor, máy tự dựng
+   ngầm từ đúng bản nháp vừa xem. Họ nhờ bạn thì tự chạy lệnh bản cuối. Tiến độ ở `list_3d_scenes` (`cho.truc` = máy còn đang chờ).
+   Người dùng không muốn để tiến trình chờ trên máy: thêm `--khong-cho` vào lệnh nháp (hoặc `dung_nen(..., cho_cuoi=False)`).
 
+- YÊU CẦU SỬA: người dùng chỉ vào khung hình và ghi góp ý trong editor. Họ nói «sửa cảnh 3D theo yêu cầu», hoặc `get_timeline` /
+  phiếu báo còn yêu cầu → `get_3d_requests` (có ảnh, khung cam là chỗ họ chỉ, `khung_blender` để nhảy tới). Gom mọi yêu cầu của một
+  cảnh vào MỘT lần dựng, dựng nháp, tự `capture_frame` so lại, rồi `resolve_3d_request` từng cái với lời ngắn nói đã đổi gì. Người
+  dùng tự khép. Không rõ ý thì hỏi lại bằng chính tool đó với `no_new_version: true`, đừng đoán rồi dựng.
 - Đặt tiếng, chữ, graphic đi cùng cảnh xong thì gọi `link_3d_scene` cho từng cái, kèm `mark` nếu nó phải rơi đúng một sự kiện
   (tiếng chạm bàn → mốc `cham_ban`). Gắn rồi thì sửa giọng hay dời cảnh chúng tự đi theo; không gắn thì đứng lại chỗ cũ.
 - Chữ chú thích trên vật (tên bộ phận, thông số): `label_3d_object`, đừng viết graphic với toạ độ ghi cứng. Nhãn đi theo vật, tự ẩn
