@@ -3,7 +3,7 @@
     "zideo": {
       "url": "https://mcp-zideo.cuongmeai.com/mcp",
       "http_headers": {
-        "X-Zideo-Plugin": "0.3.74",
+        "X-Zideo-Plugin": "0.3.75",
         "X-Zideo-Client": "codex"
       },
       "http_headers_helper": "cat \"$HOME/.zideo/ket-noi.json\"",

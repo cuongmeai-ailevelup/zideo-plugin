@@ -50,8 +50,8 @@
    archetype, cơ chế, lời thoại, mốc giây; cảnh của đoạn có thêm ô HÀNH ĐỘNG CHÍNH và mọi ô graphic kèm
    `co_chu_tren_man` — chấm `doc_duoc` theo số đo đó, không ước từ ảnh thu nhỏ) — **chỉ nhìn và chấm, không sửa gì**, rồi trả JSON mỗi clip:
    `{so, clip, diem: {doc_duoc, nhan_qua, bo_cuc, chat_lieu, cu_the, khong_chep_loi, dung_style,
-   chan_that, vao_ra, mot_tieu_diem}, ket_luan, loi, sua}` — thang 10, một câu lỗi và một câu cách sửa
-   cho clip có tiêu chí dưới 8. Mười tiêu chí (cảnh của đoạn liền mạch thêm tiêu chí thứ mười một):
+   chan_that, vao_ra, mot_tieu_diem, tat_tieng, khung_cuoi}, hinh_noi, ket_luan, loi, sua}` — thang 10, một câu lỗi và một câu cách sửa
+   cho clip có tiêu chí dưới 8. Mười hai tiêu chí (cảnh của đoạn liền mạch thêm tiêu chí thứ mười ba):
    - `doc_duoc` — chữ MANG Ý đọc được trên màn điện thoại ở cỡ thật; không chữ nhỏ, chìm nền, tràn thẻ (chữ kết cấu
      `data-zd-ket-cau` được nhỏ hơn — trừ điểm nếu nó đang mang thông tin chính).
    - `nhan_qua` — hình cho thấy một điều xảy ra / dẫn tới điều gì, không phải một trang chiếu tĩnh; cộng điểm khi
@@ -68,6 +68,13 @@
      khi cắt sang ý sau).
    - `mot_tieu_diem` — hiểu được thông điệp mà không phải đọc nhiều thứ cùng lúc; chữ trên hình không
      tranh chỗ với mặt người nói hay phụ đề.
+   - `tat_tieng` — TẮT TIẾNG XEM CÓ HIỂU KHÔNG. Làm TRƯỚC khi đọc cột lời thoại: chỉ nhìn các ô của clip, viết một câu
+     «hình này nói rằng …» vào `hinh_noi`, rồi mới mở lời ra so. Câu đó trùng ý chính của lời → 9–10; đúng chủ đề nhưng
+     thiếu mối quan hệ (cái gì dẫn tới cái gì, cái gì hơn cái gì) → 6–7; không đoán ra → dưới 5. Đừng chữa bằng cách chép
+     lời lên hình: chữa bằng nhãn đúng vật, mũi tên có hướng, hai trạng thái trước và sau.
+   - `khung_cuoi` — KHUNG CUỐI ĐỨNG YÊN CÓ TỰ GIẢI THÍCH KHÔNG. Chỉ nhìn ô RA như một ảnh đăng riêng: còn đủ vật, đủ nhãn,
+     thấy được kết quả thì đạt. Khung cuối trống, chỉ còn chữ đơn lẻ, hoặc phải nhớ các bước trước mới hiểu → dưới 8.
+     Cảnh của đoạn liền mạch chỉ xét ô RA của cảnh cuối đoạn. Beat vùng `over` chỉ đỡ một cụm chữ thì chấm theo cụm chữ đó.
    - `lien_mach` (CHỈ ô có `doan` — cảnh của đoạn liền mạch; thêm vào `diem`) — ô RA của cảnh trước và ô
      VÀO của cảnh sau giống hệt; vật cũ biến hình / đổi vai thay vì biến mất rồi hiện cái mới; máy quay đi
      có chủ đích (tới đúng thứ lời đang nói), không lắc qua lại; thẻ người nói không đè nội dung chính. Đa dạng
